@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "receipt-cat"
+version = "0.1.0"
+description = "Bank and receipt transaction categorizer for small-business bookkeeping: rules, a from-scratch classifier, recurring-charge detection, no LLM."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "chasebuilds" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24"]
+keywords = ["bookkeeping", "transactions", "categorization", "ofx", "logistic regression", "active learning"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+baseline = ["scikit-learn>=1.3"]
+
+[project.scripts]
+receipt-cat = "receipt_cat.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+# The report embeds its stylesheet as one long string, one rule per line.
+"src/receipt_cat/report.py" = ["E501"]

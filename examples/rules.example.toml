@@ -1,0 +1,50 @@
+# Example receipt-cat rules. Rules run before the classifier; the highest priority match wins,
+# and ties go to the rule listed first. Every condition in a rule must hold.
+# Categories: advertising car_truck contract_labor insurance legal_professional office_expense rent
+# repairs supplies taxes_licenses travel meals utilities software bank_fees owner_draw income transfers
+
+[aliases]
+# Raw text (or the start of the cleaned merchant) -> display name used in reports and recurring detection.
+"OFFICE SUPPLY DEPOT" = "Office Supply Depot"
+
+[[rule]]
+name = "rent on the first few days of the month"
+category = "rent"
+priority = 100
+contains = ["PROPERTY MGMT", "PROPERTIES", "REALTY"]
+amount_max = -500
+day_max = 5
+
+[[rule]]
+name = "moves between my own accounts"
+category = "transfers"
+priority = 90
+regex = "TRANSFER (TO|FROM) (SAVINGS|RESERVE|MONEY MARKET)|CREDIT CARD AUTOPAY"
+
+[[rule]]
+name = "owner draws"
+category = "owner_draw"
+priority = 90
+contains = ["OWNER CHK", "OWNER DRAW", "TRANSFER TO PERSONAL"]
+
+[[rule]]
+name = "bank fees"
+category = "bank_fees"
+priority = 80
+regex = "\\b(SERVICE|OVERDRAFT|WIRE TRANSFER|FOREIGN TRANSACTION|ATM|STOP PAYMENT|RETURNED ITEM) FEE\\b"
+amount_max = 0
+
+[[rule]]
+name = "estimated tax payments"
+category = "taxes_licenses"
+priority = 70
+contains = ["EST TAX", "DEPT OF REVENUE"]
+
+[[rule]]
+name = "small cafe charges are meals"
+category = "meals"
+priority = 10
+field = "merchant"
+regex = "\\b(COFFEE|CAFE|DINER|BAKERY|DELI)\\b"
+amount_min = -60
+amount_max = 0
