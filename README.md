@@ -151,6 +151,10 @@ python -m ruff check .
 - **Merchant cleaning is heuristic.** Without a separator, a city name is assumed to be one word, so two-word cities can leave a word behind.
 - **Not tax advice.** Categories are loosely inspired by Schedule C and are no substitute for a tax professional.
 
+## Related projects
+
+- [bank-rules](https://github.com/chasebuilds/bank-rules): bank feed rule engine with conflict and shadowing lint
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
