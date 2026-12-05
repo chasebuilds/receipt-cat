@@ -154,6 +154,7 @@ python -m ruff check .
 ## Related projects
 
 - [bank-rules](https://github.com/chasebuilds/bank-rules): bank feed rule engine with conflict and shadowing lint
+- [sales-tax](https://github.com/chasebuilds/sales-tax): sales tax calculator and economic nexus tracker (fictional rate tables)
 
 ## License
 
