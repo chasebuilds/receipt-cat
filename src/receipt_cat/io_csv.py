@@ -292,8 +292,12 @@ def parse_mapping(spec: str | None) -> dict[str, str | int] | None:
         return None
     out: dict[str, str | int] = {}
     for part in spec.split(","):
+        if not part.strip():
+            continue
         if "=" not in part:
             raise ValueError(f"bad mapping entry {part!r}; expected field=column")
         k, v = part.split("=", 1)
+        if not k.strip() or not v.strip():
+            raise ValueError(f"bad mapping entry {part!r}; field and column must both be set")
         out[k.strip().lower()] = int(v) if v.strip().isdigit() else v.strip()
     return out

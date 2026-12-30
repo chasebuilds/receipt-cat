@@ -92,3 +92,13 @@ def test_footer_and_blank_rows_skipped():
     text = "Date,Description,Amount\n2024-01-02,QUICK FUEL,-20.00\n\nTotal,,-20.00\n"
     txns, _ = parse_csv_text(text)
     assert len(txns) == 1
+
+
+def test_parse_mapping_tolerates_stray_commas_and_rejects_blank_sides():
+    assert parse_mapping("date=When, ,amount=2,") == {"date": "When", "amount": 2}
+    for bad in ("date=", "=When", "date"):
+        try:
+            parse_mapping(bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"{bad!r} should be rejected")
